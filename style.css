@@ -59,7 +59,7 @@ body {
     color: #fff;
 }
 #progressbar {
-    width: 100%;
+    width: 120%;
     height: 7px;
     background: rgba(209, 180, 200, 0.918);
     border-radius: 20px;
