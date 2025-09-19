@@ -223,4 +223,8 @@ body {
     #task-list li {
         font-size: 1rem;
     }
+    #progressbar {
+        width: 100%;
+    }
+
 }

@@ -1,14 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const taskInput = document.getElementById('task-input');
-    const addTaskBtn = document.getElementById('add-task-btn');
-    const taskList = document.getElementById('task-list');
-    const emptyImage = document.querySelector('.empty-image');
+    const taskInput = document.getElementById('task-input');  // Used to collect task text from the user
+    const addTaskBtn = document.getElementById('add-task-btn');  // To add functionality to btn
+    const taskList = document.getElementById('task-list');     //Dynamically add new task
+    const emptyImage = document.querySelector('.empty-image');  // This hides or shows an state empty image when the task list is empty
 
     const todosContainer = document.querySelector('.todos-container');
     const progressBar = document.getElementById('progress');
     const progressNumbers = document.getElementById('numbers');
     
-    const toggleEmptyState = () => {
+    //Checks the current state of the task list and adjusts the visibility of the empty image
+    const toggleEmptyState = () => {  
         emptyImage.style.display = taskList.children.length === 0 ? 'block' : 'none';
         todosContainer.style.width = taskList.children.length > 0 ? '100%' : '50%';
     };
@@ -41,18 +42,19 @@ document.addEventListener('DOMContentLoaded', () => {
         updateProgress();  // updates the task's progress
     };
 
+    // This function handles the process of ading a new task
     const addTask = (text, completed = false, checkCompletion = true) => {
         const taskText = text || taskInput.value.trim();
         if(!taskText) {
             return;
         }
 
-        const li = document.createElement('li');
+        const li = document.createElement('li');  //Each task is represented as a li element
         li.innerHTML = `
-        <input type="checkbox" class="checkbox" ${completed ? 'checked' : ''} />
+        <input type="checkbox" class="checkbox" ${completed ? 'checked' : ''} />  
         <span>${taskText}</span>
         <div class="task-buttons">
-            <button class="edit-btn"><i class="fa-solid fa-pen"></i></button>
+            <button class="edit-btn"><i class="fa-solid fa-pen"></i></button>  
             <button class="delete-btn"><i class="fa-solid fa-trash"></i></button>
         </div>
         `;
@@ -104,8 +106,8 @@ document.addEventListener('DOMContentLoaded', () => {
         saveTaskToLocalStorage()
     }; 
     
-    addTaskBtn.addEventListener('click', () => addTask()); 
-    taskInput.addEventListener('keypress', (e) => {
+    addTaskBtn.addEventListener('click', () => addTask());   //Attaches a click event to the button
+    taskInput.addEventListener('keypress', (e) => {  //Listens for any key press
         if (e.key === 'Enter') {
             e.preventDefault();
             addTask();
